@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rack Manager — 数据中心机柜管理系统</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="icon" type="image/svg+xml" href="rack.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo" onclick="navigate('rooms')" style="cursor:pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 36 36" style="flex-shrink:0"><path fill="currentColor" d="M2 22h32v-8H2Zm8-5h14v2H10Zm-4 0h2v2H6Z"/><path fill="currentColor" d="M32 4H4a2 2 0 0 0-2 2v6h32V6a2 2 0 0 0-2-2M8 9H6V7h2Zm16 0H10V7h14Z"/><path fill="currentColor" d="M2 30a2 2 0 0 0 2 2h28a2 2 0 0 0 2-2v-6H2Zm8-3h14v2H10Zm-4 0h2v2H6Z"/></svg>
+        <span>Rack Manager</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#rooms" class="nav-item" data-view="rooms">
+        <i class="fas fa-building"></i>
+        <span>机房管理</span>
+      </a>
+      <a href="#cabinets" class="nav-item" data-view="cabinets">
+        <i class="fas fa-server"></i>
+        <span>机柜管理</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="globalSearchInput" placeholder="搜索服务器 / IP / 资产编号..." onkeydown="if(event.key==='Enter')doGlobalSearch()">
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div id="app"></div>
+  </main>
+</div>
+
+<div id="modalOverlay" class="modal-overlay hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
